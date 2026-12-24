@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 authors = ["Mr. Leen (xMrLeen)"]
 description = "Coding agents side by side in one small native window"
-license = "MIT"
+license = "AGPL-3.0-only"
 rust-version = "1.92"
 publish = false
 

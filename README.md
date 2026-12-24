@@ -6,7 +6,18 @@ PowerShell each get a real terminal, and you can see which one is waiting for yo
 It is written in Rust and shows its page in WebView2, the browser engine that comes with Windows 11. There is no Electron,
 no Node server and no open port.
 
-There is no download yet. You build it yourself, see below.
+![Chorus Lite with four terminals. One asks a question and offers Allow once and Deny](docs/screenshot.webp)
+
+## Download
+
+**[Download ChorusLite-Setup.exe](https://github.com/xMrLeen/chorus-lite/releases/latest/download/ChorusLite-Setup.exe)** for 64-bit Windows, open it and
+follow the steps. It installs for your Windows user only and needs no administrator rights. You remove it in the Windows settings
+under *Apps*.
+
+Prefer no installer? [ChorusLite-portable.exe](https://github.com/xMrLeen/chorus-lite/releases/latest/download/ChorusLite-portable.exe) is the app as a single
+file. Older versions are under [Releases](https://github.com/xMrLeen/chorus-lite/releases).
+
+Windows may warn that it does not know the publisher, because the files are not signed. Choose *More info*, then *Run anyway*.
 
 ## What it does
 
@@ -35,7 +46,7 @@ To run it:
 - The agent CLIs you want to use, installed and on your `PATH`. Agents that are not found are shown as not installed.
 - Git, for the Changes view.
 
-To build it:
+To build it yourself:
 
 - [Rust](https://rustup.rs) 1.92 or newer
 - The Visual Studio C++ build tools ("Desktop development with C++")
@@ -48,9 +59,12 @@ cargo build --release
 
 The app is then at `target\release\ChorusLite.exe`. It is a single file, you can move it anywhere.
 
+GitHub builds the installer: [release.yml](.github/workflows/release.yml) tests the app, packs it with Inno Setup, installs and starts it
+once, and publishes it when a tag like `v0.1.0` is pushed. Raise the version in `Cargo.toml` first.
+
 ## Use
 
-1. Start `ChorusLite.exe` and choose a project folder.
+1. Start Chorus Lite and choose a project folder.
 2. Choose an agent. It starts in that folder.
 3. Add more with **New agent**, or wake an old one with **Resume**.
 
@@ -114,12 +128,24 @@ control the app, so do not leave it on.
 | `ui/status.js` | reads an agent's state from its terminal screen |
 | `ui/vendor/` | xterm.js and its add-ons |
 | `tools/make_icon.py` | draws the icon (needs Python and Pillow) |
+| `tools/licences.py` | collects the licences of the crates for the installer |
+| `installer/` | Inno Setup script, its test and the release text |
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). Copyright (c) 2026 Mr. Leen (xMrLeen).
+Copyright (C) 2026 Mr. Leen (xMrLeen). Chorus Lite is free software under the
+[GNU Affero General Public License, version 3 only](LICENSE) (AGPL-3.0-only). In short:
 
-`ui/vendor` holds [xterm.js](https://github.com/xtermjs/xterm.js) and its fit, web-links and webgl add-ons. They are also
-under the MIT licence, and their licence texts are in that folder.
+- You can use it for free, read the code and change it.
+- If you pass it on, changed or not, you have to pass on the source code under the same licence. This also counts when others
+  use your changed version over a network.
+- There is no warranty.
+
+Please don't sell it. This is a request from me and not an extra rule: the AGPL itself allows charging money, as long as the
+source code stays open.
+
+`ui/vendor` holds [xterm.js](https://github.com/xtermjs/xterm.js) and its fit, web-links and webgl add-ons. They are under the MIT
+licence, and their licence texts are in that folder. The licences of the Rust crates are in `THIRD-PARTY.txt` next to the installed
+app.
 
 Chorus Lite is an independent project. It is not made or endorsed by Anthropic, OpenAI, Google or the makers of OpenCode.

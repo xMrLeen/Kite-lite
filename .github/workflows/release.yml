@@ -1,0 +1,51 @@
+# Builds and tests the app and its installer on every push. A tag like v0.1.0 also publishes them as a release.
+name: Release
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      # the C runtime goes into the app, so a new PC needs no extra download
+      RUSTFLAGS: -C target-feature=+crt-static
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test and build
+        run: |
+          set -o pipefail
+          { cargo test --release --locked && node --test test/status.test.js && cargo build --release --locked; } 2>&1 | tee -a run.log
+      - name: Licences and installer
+        run: |
+          set -o pipefail
+          version=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
+          mkdir -p dist
+          { python tools/licences.py dist/THIRD-PARTY.txt &&
+            MSYS_NO_PATHCONV=1 "/c/Program Files (x86)/Inno Setup 6/ISCC.exe" /Q "/DVersion=$version" 'installer\setup.iss'; } 2>&1 | tee -a run.log
+      - name: Install it, start it, remove it
+        run: |
+          set -o pipefail
+          powershell -NoProfile -ExecutionPolicy Bypass -File installer/test.ps1 2>&1 | tee -a run.log
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          cp target/release/ChorusLite.exe dist/ChorusLite-portable.exe
+          (cd dist && sha256sum ChorusLite-Setup.exe ChorusLite-portable.exe > SHA256SUMS.txt)
+          { [ "$GITHUB_REF_NAME" = "v$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)" ] || { echo "the tag does not match the version in Cargo.toml"; exit 1; }
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "Chorus Lite ${GITHUB_REF_NAME#v}" --notes-file installer/RELEASE.md \
+              dist/ChorusLite-Setup.exe dist/ChorusLite-portable.exe dist/SHA256SUMS.txt dist/THIRD-PARTY.txt; } 2>&1 | tee -a run.log
+      - name: Show what went wrong
+        if: failure()
+        run: |
+          text=$(tail -n 45 run.log | tr -d '\r' | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')
+          echo "::error title=End of the log::$text"
