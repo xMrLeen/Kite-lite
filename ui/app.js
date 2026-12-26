@@ -1,5 +1,5 @@
 'use strict';
-/* Chorus Lite, the page. It draws only when something changed and keeps no timer running while nothing happens. */
+/* Kite Lite, the page. It draws only when something changed and keeps no timer running while nothing happens. */
 
 // ── small helpers ──
 const $ = (s, r = document) => r.querySelector(s);
@@ -459,7 +459,7 @@ function refresh() {
     $('#lamps').replaceChildren(...S.panes.filter(p => R.get(p.id)?.sid).map(p => h('button', {
       title: `${paneTitle(p)} in ${project(p.project)?.name}: ${LABEL[statusOf(p.id)]}`, 'aria-label': `${paneTitle(p)}: ${LABEL[statusOf(p.id)]}`, onclick: () => jump(p.id),
     }, h('i', { class: 'lamp ' + statusOf(p.id) }))));
-    document.title = needs.length ? `(${needs.length}) Chorus Lite` : 'Chorus Lite';
+    document.title = needs.length ? `(${needs.length}) Kite Lite` : 'Kite Lite';
     if (S.view === 'agents') renderAgents();
     if (S.view === 'tasks' && !dragging) renderTasks();
   });

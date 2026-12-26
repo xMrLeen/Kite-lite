@@ -4,8 +4,9 @@ use std::collections::HashMap;
 use std::fs;
 use std::io::Read;
 use std::os::windows::process::CommandExt;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::Command;
+use std::sync::OnceLock;
 
 use serde_json::{Value, json};
 
@@ -15,7 +16,17 @@ pub fn data_dir() -> PathBuf {
     if let Some(d) = std::env::var_os("CL_HOME") {
         return d.into();
     }
-    PathBuf::from(std::env::var_os("APPDATA").unwrap_or_else(|| ".".into())).join("ChorusLite")
+    static DIR: OnceLock<PathBuf> = OnceLock::new();
+    DIR.get_or_init(|| in_appdata(Path::new(&std::env::var_os("APPDATA").unwrap_or_else(|| ".".into())))).clone()
+}
+
+/// The app was called Chorus Lite until 0.1.0. Its folder is renamed once; if Windows refuses (that app is still open), it is used as it is.
+fn in_appdata(appdata: &Path) -> PathBuf {
+    let (new, old) = (appdata.join("KiteLite"), appdata.join("ChorusLite"));
+    if !new.exists() && old.exists() && fs::rename(&old, &new).is_err() {
+        return old;
+    }
+    new
 }
 
 pub fn load_state() -> Value {
@@ -121,6 +132,20 @@ pub fn inside(root: &str, rel: &str) -> Option<PathBuf> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_chorus_lite_folder_is_taken_over() {
+        let dir = std::env::temp_dir().join(format!("kite-lite-data-{}", std::process::id()));
+        fs::create_dir_all(dir.join("ChorusLite")).unwrap();
+        fs::write(dir.join("ChorusLite/state.json"), "{}").unwrap();
+        assert_eq!(in_appdata(&dir), dir.join("KiteLite"));
+        assert!(dir.join("KiteLite/state.json").is_file() && !dir.join("ChorusLite").exists());
+        // a new folder that is already there wins, and the old one is left alone
+        fs::create_dir_all(dir.join("ChorusLite")).unwrap();
+        assert_eq!(in_appdata(&dir), dir.join("KiteLite"));
+        assert!(dir.join("ChorusLite").exists());
+        let _ = fs::remove_dir_all(&dir);
+    }
 
     #[test]
     fn a_path_cannot_leave_the_project() {

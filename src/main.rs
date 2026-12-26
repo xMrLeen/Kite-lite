@@ -1,4 +1,4 @@
-//! Chorus Lite: one native window on Windows' own WebView2. No Electron, no Node server, nothing listening on a port.
+//! Kite Lite: one native window on Windows' own WebView2. No Electron, no Node server, nothing listening on a port.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod agents;
@@ -23,7 +23,7 @@ use wry::http::{Request, Response, header};
 use wry::{DragDropEvent, MemoryUsageLevel, NewWindowResponse, PermissionKind, PermissionResponse, WebContext, WebView, WebViewBuilder, WebViewBuilderExtWindows, WebViewExtWindows};
 
 const ORIGIN: &str = "http://app.localhost/";
-const TITLE: &str = "Chorus Lite";
+const TITLE: &str = "Kite Lite";
 
 enum UserEvent {
     Ipc(String),
@@ -79,7 +79,7 @@ fn open_external(url: &str) {
 fn already_running() -> bool {
     let dir = work::data_dir().to_string_lossy().to_lowercase();
     let tag: u64 = dir.bytes().fold(0xcbf29ce484222325, |h, b| (h ^ b as u64).wrapping_mul(0x100000001b3));
-    let name = HSTRING::from(format!("Local\\ChorusLite-{tag:x}"));
+    let name = HSTRING::from(format!("Local\\KiteLite-{tag:x}"));
     unsafe {
         let mutex = CreateMutexW(None, true, &name);
         if mutex.is_ok() && GetLastError() == ERROR_ALREADY_EXISTS {

@@ -1,4 +1,4 @@
-# Chorus Lite
+# Kite Lite
 
 A small Windows app that runs coding agents side by side in one window. Claude Code, Codex, Gemini CLI, OpenCode and
 PowerShell each get a real terminal, and you can see which one is waiting for you.
@@ -6,16 +6,16 @@ PowerShell each get a real terminal, and you can see which one is waiting for yo
 It is written in Rust and shows its page in WebView2, the browser engine that comes with Windows 11. There is no Electron,
 no Node server and no open port.
 
-![Chorus Lite with four terminals. One asks a question and offers Allow once and Deny](docs/screenshot.webp)
+![Kite Lite with four terminals. One asks a question and offers Allow once and Deny](docs/screenshot.webp)
 
 ## Download
 
-**[Download ChorusLite-Setup.exe](https://github.com/xMrLeen/chorus-lite/releases/latest/download/ChorusLite-Setup.exe)** for 64-bit Windows, open it and
+**[Download KiteLite-Setup.exe](https://github.com/xMrLeen/Kite-lite/releases/latest/download/KiteLite-Setup.exe)** for 64-bit Windows, open it and
 follow the steps. It installs for your Windows user only and needs no administrator rights. You remove it in the Windows settings
 under *Apps*.
 
-Prefer no installer? [ChorusLite-portable.exe](https://github.com/xMrLeen/chorus-lite/releases/latest/download/ChorusLite-portable.exe) is the app as a single
-file. Older versions are under [Releases](https://github.com/xMrLeen/chorus-lite/releases).
+Prefer no installer? [KiteLite-portable.exe](https://github.com/xMrLeen/Kite-lite/releases/latest/download/KiteLite-portable.exe) is the app as a single
+file. Older versions are under [Releases](https://github.com/xMrLeen/Kite-lite/releases).
 
 Windows may warn that it does not know the publisher, because the files are not signed. Choose *More info*, then *Run anyway*.
 
@@ -57,20 +57,21 @@ To build it yourself:
 cargo build --release
 ```
 
-The app is then at `target\release\ChorusLite.exe`. It is a single file, you can move it anywhere.
+The app is then at `target\release\KiteLite.exe`. It is a single file, you can move it anywhere.
 
 GitHub builds the installer: [release.yml](.github/workflows/release.yml) tests the app, packs it with Inno Setup, installs and starts it
 once, and publishes it when a tag like `v0.1.0` is pushed. Raise the version in `Cargo.toml` first.
 
 ## Use
 
-1. Start Chorus Lite and choose a project folder.
+1. Start Kite Lite and choose a project folder.
 2. Choose an agent. It starts in that folder.
 3. Add more with **New agent**, or wake an old one with **Resume**.
 
 Settings has the theme, the text size, the main agent and extra command line options for each agent.
 
-Projects, tasks and settings are saved in `%APPDATA%\ChorusLite`. Delete that folder to start over.
+Projects, tasks and settings are saved in `%APPDATA%\KiteLite`. Delete that folder to start over.
+Kite Lite was called Chorus Lite until version 0.1.0; projects and settings from then are taken over.
 
 ## Keys
 
@@ -127,13 +128,13 @@ control the app, so do not leave it on.
 | `ui/app.js` | the page: terminals, agents, tasks, changes, dialogs |
 | `ui/status.js` | reads an agent's state from its terminal screen |
 | `ui/vendor/` | xterm.js and its add-ons |
-| `tools/make_icon.py` | draws the icon (needs Python and Pillow) |
+| `ui/icon.ico`, `ui/icon.png` | Kite's logo, drawn by `tools/mark-icons.js` in [Kite](https://github.com/xMrLeen/Kite) |
 | `tools/licences.py` | collects the licences of the crates for the installer |
 | `installer/` | Inno Setup script, its test and the release text |
 
 ## Licence
 
-Copyright (C) 2026 Mr. Leen (xMrLeen). Chorus Lite is free software under the
+Copyright (C) 2026 Mr. Leen (xMrLeen). Kite Lite is free software under the
 [GNU Affero General Public License, version 3 only](LICENSE) (AGPL-3.0-only). In short:
 
 - You can use it for free, read the code and change it.
@@ -148,4 +149,4 @@ source code stays open.
 licence, and their licence texts are in that folder. The licences of the Rust crates are in `THIRD-PARTY.txt` next to the installed
 app.
 
-Chorus Lite is an independent project. It is not made or endorsed by Anthropic, OpenAI, Google or the makers of OpenCode.
+Kite Lite is an independent project. It is not made or endorsed by Anthropic, OpenAI, Google or the makers of OpenCode.

@@ -1,4 +1,4 @@
-/* What an agent is doing, read from its terminal screen (the same code as in Chorus, public/status-core.js).
+/* What an agent is doing, read from its terminal screen (the same code as in Kite, public/status-core.js).
      needs   – a permission or choice prompt, or a y/n question, is waiting
      working – the agent shows its busy line (esc to interrupt) or output is streaming
      done    – it worked and is now quiet

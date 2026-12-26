@@ -102,7 +102,7 @@ fn resume_args(agent: &str) -> &'static [&'static str] {
 
 /// The command for one terminal, and the task text that still has to be typed in (if it could not be passed).
 pub fn command(agent: &str, cwd: &str, resume: bool, prompt: &str, extra: &str) -> Result<(CommandBuilder, String), String> {
-    let launch = resolve(agent).ok_or_else(|| format!("\"{agent}\" was not found on your PATH. Install it, then restart Chorus Lite."))?;
+    let launch = resolve(agent).ok_or_else(|| format!("\"{agent}\" was not found on your PATH. Install it, then restart Kite Lite."))?;
     if !Path::new(cwd).is_dir() {
         return Err(format!("The folder {cwd} no longer exists."));
     }

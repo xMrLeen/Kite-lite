@@ -39,11 +39,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail
-          cp target/release/ChorusLite.exe dist/ChorusLite-portable.exe
-          (cd dist && sha256sum ChorusLite-Setup.exe ChorusLite-portable.exe > SHA256SUMS.txt)
+          cp target/release/KiteLite.exe dist/KiteLite-portable.exe
+          (cd dist && sha256sum KiteLite-Setup.exe KiteLite-portable.exe > SHA256SUMS.txt)
           { [ "$GITHUB_REF_NAME" = "v$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)" ] || { echo "the tag does not match the version in Cargo.toml"; exit 1; }
-            gh release create "$GITHUB_REF_NAME" --verify-tag --title "Chorus Lite ${GITHUB_REF_NAME#v}" --notes-file installer/RELEASE.md \
-              dist/ChorusLite-Setup.exe dist/ChorusLite-portable.exe dist/SHA256SUMS.txt dist/THIRD-PARTY.txt; } 2>&1 | tee -a run.log
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "Kite Lite ${GITHUB_REF_NAME#v}" --notes-file installer/RELEASE.md \
+              dist/KiteLite-Setup.exe dist/KiteLite-portable.exe dist/SHA256SUMS.txt dist/THIRD-PARTY.txt; } 2>&1 | tee -a run.log
       - name: Show what went wrong
         if: failure()
         run: |

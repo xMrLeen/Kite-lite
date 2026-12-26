@@ -1,6 +1,6 @@
 [package]
-name = "chorus-lite"
-version = "0.1.0"
+name = "kite-lite"
+version = "0.2.0"
 edition = "2024"
 authors = ["Mr. Leen (xMrLeen)"]
 description = "Coding agents side by side in one small native window"
@@ -9,7 +9,7 @@ rust-version = "1.92"
 publish = false
 
 [[bin]]
-name = "ChorusLite"
+name = "KiteLite"
 path = "src/main.rs"
 
 [dependencies]

@@ -174,19 +174,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fd16c4719339c4530435d38e511904438d07cce7950afa3718a84ac36c10e89e"
 
 [[package]]
-name = "chorus-lite"
-version = "0.1.0"
-dependencies = [
- "portable-pty",
- "rfd",
- "serde_json",
- "tao",
- "windows",
- "winresource",
- "wry",
-]
-
-[[package]]
 name = "combine"
 version = "4.6.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1134,6 +1121,19 @@ dependencies = [
  "cfg-if",
  "futures-util",
  "wasm-bindgen",
+]
+
+[[package]]
+name = "kite-lite"
+version = "0.2.0"
+dependencies = [
+ "portable-pty",
+ "rfd",
+ "serde_json",
+ "tao",
+ "windows",
+ "winresource",
+ "wry",
 ]
 
 [[package]]
